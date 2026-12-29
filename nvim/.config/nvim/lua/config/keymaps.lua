@@ -10,4 +10,6 @@ map("n", "<C-j>", "<C-w>j", { desc = "Move to bottom split" })
 map("n", "<C-k>", "<C-w>k", { desc = "Move to top split" })
 map("n", "<C-l>", "<C-w>l", { desc = "Move to right split" })
 
+map("n", "<leader>a", "<cmd>AerialNavToggle<cr>", { desc = "Toggle Aerial Navigation" })
+
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
