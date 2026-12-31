@@ -11,6 +11,16 @@ return {
         { "<leader>e", "<cmd>Neotree toggle<cr>", desc = "Toggle File Explorer" },
     },
     opts = {
+        event_handlers = {
+            {
+                -- Turn relative line numbers on in the neo-tree buffer
+                event = "neo_tree_buffer_enter",
+                handler = function()
+                    vim.opt_local.number = true
+                    vim.opt_local.relativenumber = true
+                end,
+            },
+        },
         filesystem = {
             hijack_netrw_behavior = "open_current",
             filtered_items = {
