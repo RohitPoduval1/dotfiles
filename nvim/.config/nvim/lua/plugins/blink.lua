@@ -3,7 +3,11 @@ return {
     version = "1.*",
     dependencies = { "rafamadriz/friendly-snippets" },
     opts = {
-        keymap = { preset = "enter" },
+        keymap = {
+            preset = "enter",
+            ["<C-j>"] = { "select_next", "fallback" },
+            ["<C-k>"] = { "select_prev", "show_signature", "hide_signature", "fallback" },
+        },
         appearance = {
             nerd_font_variant = "mono",
         },

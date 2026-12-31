@@ -16,7 +16,16 @@ return {
     },
     config = function()
         local telescope = require("telescope")
-        telescope.setup({})
+        local actions = require("telescope.actions")
+        local move = {
+            ["<C-j>"] = actions.move_selection_next,
+            ["<C-k>"] = actions.move_selection_previous,
+        }
+        telescope.setup({
+            defaults = {
+                mappings = { i = move, n = move },
+            },
+        })
         pcall(telescope.load_extension, "fzf")
     end,
 }
